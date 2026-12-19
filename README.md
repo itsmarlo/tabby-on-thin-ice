@@ -19,6 +19,19 @@ TabPFN 3.5 Fast, seed 17, 24 test approaches per surface. An overshoot is any st
 
 Eight calibration stops improved mean accuracy on both surfaces. Calibration cut overshoots on polished ice and increased them on slush compared with TabPFN without calibration. The [trial data](demo/trials.csv) includes each forecast, brake position, and signed stop error.
 
+## Follow-up evaluation
+
+Two fresh seeds (41 and 93) with 96 approaches per surface per seed produced 384 paired test approaches. The columns show mean absolute error and the number of overshoots out of 192 approaches per surface.
+
+| Policy | Polished ice | Slush |
+| --- | --- | --- |
+| Fixed distance | 1.52 m, 185 overshoots | 0.53 m, 122 overshoots |
+| TabPFN without calibration | 0.70 m, 192 overshoots | 0.26 m, 39 overshoots |
+| TabPFN with eight calibration stops | 0.42 m, 146 overshoots | 0.22 m, 41 overshoots |
+| Calibrated speed-squared rule | 0.18 m, 70 overshoots | 0.12 m, 43 overshoots |
+
+The speed-squared rule estimates stopping distance as speed squared times the median ratio of stopping distance to speed squared from the same eight calibration stops. It uses the same brake trigger and margin. It had the lowest mean error on both surfaces. TabPFN is the controller demonstrated here, and the simpler rule is a better fit for this simulator on that metric.
+
 ## Run the demo
 
 Use Python 3.12. A CUDA GPU is optional. The script selects CUDA when available and uses CPU otherwise.
