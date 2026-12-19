@@ -1,0 +1,4 @@
+tabpfn==10.2.0
+# TabPFN 10.2.0 imports a private helper removed in later scikit-learn versions.
+scikit-learn==1.8.0
+Pillow>=11,<13
